@@ -1,0 +1,1643 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi" data-theme="green" data-tier="free">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SperNew Optimize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<div id="splash-screen">
+  <div class="splash-bg"></div>
+  <div class="splash-grid"></div>
+  <div class="splash-content">
+    <div class="splash-logo-wrap">
+      <div class="splash-hexagon">
+        <div class="splash-hex-inner">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="30,3 55,17 55,43 30,57 5,43 5,17" stroke="#00ff88" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <polygon points="30,8 50,20 50,40 30,52 10,40 10,20" stroke="#00ff88" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M20 22 L30 18 L40 22 L40 38 L30 42 L20 38 Z" fill="#00ff88" opacity="0.15"/>
+            <path d="M25 30 L28 24 L35 24 L38 30 L35 36 L28 36 Z" fill="#00ff88" opacity="0.5"/>
+            <circle cx="30" cy="30" r="4" fill="#00ff88"/>
+            <line x1="30" y1="18" x2="30" y2="22" stroke="#00ff88" stroke-width="1.5"/>
+            <line x1="30" y1="38" x2="30" y2="42" stroke="#00ff88" stroke-width="1.5"/>
+            <line x1="20" y1="24" x2="24" y2="27" stroke="#00ff88" stroke-width="1.5"/>
+            <line x1="40" y1="24" x2="36" y2="27" stroke="#00ff88" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="splash-rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+    </div>
+    <div class="splash-title">SPERNEW</div>
+    <div class="splash-sub">OPTIMIZE</div>
+    <div class="splash-tagline">AI · PERFORMANCE · GAMING</div>
+    <div class="splash-loader">
+      <div class="loader-bar">
+        <div class="loader-fill" id="splash-loader-fill"></div>
+      </div>
+      <div class="loader-text" id="splash-loader-text">INITIALIZING SYSTEM...</div>
+    </div>
+    <div class="splash-version">v2.0.1 — BUILD 2025</div>
+  </div>
+  <div class="splash-particles" id="splash-particles"></div>
+</div>
+
+
+<div id="app" style="display:none;">
+
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <svg width="22" height="22" viewBox="0 0 60 60" fill="none">
+          <polygon points="30,3 55,17 55,43 30,57 5,43 5,17" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/>
+          <circle cx="30" cy="30" r="6" fill="#00ff88"/>
+        </svg>
+        <span>SPERNEW</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <span class="tier-badge" id="tier-badge">FREE</span>
+    </div>
+    <div class="topbar-right">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-text">ACTIVE</span>
+    </div>
+  </div>
+
+
+  <div class="pages-container">
+
+
+    <div class="page active" id="page-home">
+      <div class="page-scroll">
+        <div class="hero-section">
+          <div class="hero-text">
+            <div class="hero-title">SYSTEM<br><span>OPTIMIZER</span></div>
+            <div class="hero-desc">AI-Powered · Tối ưu hóa thông minh theo thời gian thực</div>
+          </div>
+          <button class="boost-btn" id="boost-btn" onclick="runBoost()">
+            <div class="boost-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#001a0e" stroke-width="2" fill="#00ff88"/>
+              </svg>
+            </div>
+            <span>BOOST NOW</span>
+          </button>
+        </div>
+
+
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-fps">
+            <div class="stat-label">FPS</div>
+            <div class="stat-value" id="val-fps">--</div>
+            <div class="stat-bar"><div class="stat-bar-fill green" id="bar-fps"></div></div>
+            <div class="stat-status" id="status-fps">Scanning...</div>
+          </div>
+          <div class="stat-card" id="stat-cpu">
+            <div class="stat-label">CPU</div>
+            <div class="stat-value" id="val-cpu">--<span>%</span></div>
+            <div class="stat-bar"><div class="stat-bar-fill yellow" id="bar-cpu"></div></div>
+            <div class="stat-status" id="status-cpu">Scanning...</div>
+          </div>
+          <div class="stat-card" id="stat-ram">
+            <div class="stat-label">RAM</div>
+            <div class="stat-value" id="val-ram">--<span>%</span></div>
+            <div class="stat-bar"><div class="stat-bar-fill blue" id="bar-ram"></div></div>
+            <div class="stat-status" id="status-ram">Scanning...</div>
+          </div>
+          <div class="stat-card" id="stat-temp">
+            <div class="stat-label">TEMP</div>
+            <div class="stat-value" id="val-temp">--<span>°</span></div>
+            <div class="stat-bar"><div class="stat-bar-fill red" id="bar-temp"></div></div>
+            <div class="stat-status" id="status-temp">Scanning...</div>
+          </div>
+        </div>
+
+
+        <div class="perf-score-card">
+          <div class="perf-score-left">
+            <div class="perf-label">PERFORMANCE SCORE</div>
+            <div class="perf-score-val" id="perf-score">0</div>
+            <div class="perf-grade" id="perf-grade">ANALYZING...</div>
+          </div>
+          <div class="perf-score-right">
+            <svg class="score-ring" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#0a2a1a" stroke-width="6"/>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#00ff88" stroke-width="6"
+                stroke-dasharray="201" stroke-dashoffset="201"
+                stroke-linecap="round" id="score-ring-circle"
+                style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.5s ease"/>
+            </svg>
+          </div>
+        </div>
+
+
+        <div class="section-title">Quick Actions / Hành động nhanh</div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="quickAction('clear')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#00ff88" stroke-width="2"/></svg>
+            <span>Clear RAM</span>
+          </button>
+          <button class="qa-btn" onclick="quickAction('cool')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="#00ff88" stroke-width="2"/></svg>
+            <span>Cool Down</span>
+          </button>
+          <button class="qa-btn" onclick="quickAction('boost')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#00ff88" stroke-width="2"/></svg>
+            <span>FPS Boost</span>
+          </button>
+          <button class="qa-btn" onclick="quickAction('network')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M1 6s4-4 11-4 11 4 11 4M5 10s2.5-2.5 7-2.5S19 10 19 10M9 14s1-1 3-1 3 1 3 1M12 18v.01" stroke="#00ff88" stroke-width="2"/></svg>
+            <span>Net Fix</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-features">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">FEATURES</div>
+          <div class="section-sub">Tính năng tối ưu hóa</div>
+        </div>
+
+
+        <div class="feat-group-label">
+          <span class="badge-free">FREE</span>
+          <span>Basic Optimization</span>
+        </div>
+        <div class="feature-list" id="feature-list-free">
+
+        </div>
+
+
+        <div class="feat-group-label vip-group">
+          <span class="badge-vip">VIP</span>
+          <span>Advanced Features</span>
+          <button class="upgrade-mini-btn" onclick="showKeyModal()">NHẬP MẬT KHẨU</button>
+        </div>
+        <div class="feature-list locked" id="feature-list-vip">
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-stats">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">LIVE STATS</div>
+          <div class="section-sub">Thống kê thời gian thực</div>
+        </div>
+        <div class="realtime-grid">
+          <div class="rt-card">
+            <div class="rt-card-top">
+              <span class="rt-label">FPS Counter</span>
+              <span class="rt-value green" id="rt-fps">60</span>
+            </div>
+            <div class="rt-graph" id="graph-fps"></div>
+            <div class="rt-info">
+              <span>Min: <b id="rt-fps-min">--</b></span>
+              <span>Avg: <b id="rt-fps-avg">--</b></span>
+              <span>Max: <b id="rt-fps-max">--</b></span>
+            </div>
+          </div>
+          <div class="rt-card">
+            <div class="rt-card-top">
+              <span class="rt-label">CPU Usage</span>
+              <span class="rt-value yellow" id="rt-cpu">0%</span>
+            </div>
+            <div class="rt-graph" id="graph-cpu"></div>
+            <div class="rt-info">
+              <span>Min: <b id="rt-cpu-min">--</b></span>
+              <span>Avg: <b id="rt-cpu-avg">--</b></span>
+              <span>Max: <b id="rt-cpu-max">--</b></span>
+            </div>
+          </div>
+          <div class="rt-card">
+            <div class="rt-card-top">
+              <span class="rt-label">RAM Usage</span>
+              <span class="rt-value blue" id="rt-ram">0%</span>
+            </div>
+            <div class="rt-graph" id="graph-ram"></div>
+            <div class="rt-info">
+              <span>Min: <b id="rt-ram-min">--</b></span>
+              <span>Avg: <b id="rt-ram-avg">--</b></span>
+              <span>Max: <b id="rt-ram-max">--</b></span>
+            </div>
+          </div>
+          <div class="rt-card">
+            <div class="rt-card-top">
+              <span class="rt-label">Temperature</span>
+              <span class="rt-value red" id="rt-temp">0°</span>
+            </div>
+            <div class="rt-graph" id="graph-temp"></div>
+            <div class="rt-info">
+              <span>Min: <b id="rt-temp-min">--</b></span>
+              <span>Avg: <b id="rt-temp-avg">--</b></span>
+              <span>Max: <b id="rt-temp-max">--</b></span>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="section-title" style="margin-top:20px">Network / Mạng</div>
+        <div class="net-stats">
+          <div class="net-item">
+            <div class="net-icon">↓</div>
+            <div class="net-data">
+              <div class="net-val" id="net-down">0 MB/s</div>
+              <div class="net-lbl">Download</div>
+            </div>
+          </div>
+          <div class="net-item">
+            <div class="net-icon">↑</div>
+            <div class="net-data">
+              <div class="net-val" id="net-up">0 MB/s</div>
+              <div class="net-lbl">Upload</div>
+            </div>
+          </div>
+          <div class="net-item">
+            <div class="net-icon">⟳</div>
+            <div class="net-data">
+              <div class="net-val" id="net-ping">-- ms</div>
+              <div class="net-lbl">Ping</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-vip">
+      <div class="page-scroll">
+        <div class="vip-hero">
+          <div class="vip-hero-bg"></div>
+          <div class="vip-hero-content">
+            <div class="vip-crown">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M2 19h20M3 9l4 4 5-8 5 8 4-4-2 10H5L3 9z" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" fill="#FFD70022"/><circle cx="3" cy="9" r="1.5" fill="#FFD700"/><circle cx="12" cy="5" r="1.5" fill="#FFD700"/><circle cx="21" cy="9" r="1.5" fill="#FFD700"/></svg>
+            </div>
+            <div class="vip-hero-title">SPERNEW VIP</div>
+            <div class="vip-hero-sub">Unlock full AI optimization power</div>
+            <div class="vip-hero-sub vi">Mở khóa toàn bộ sức mạnh AI</div>
+          </div>
+        </div>
+
+        <div class="vip-features-grid">
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#00ff88"/><line x1="12" y1="3" x2="12" y2="6" stroke="#00ff88" stroke-width="2"/><line x1="12" y1="18" x2="12" y2="21" stroke="#00ff88" stroke-width="2"/><line x1="3" y1="12" x2="6" y2="12" stroke="#00ff88" stroke-width="2"/><line x1="18" y1="12" x2="21" y2="12" stroke="#00ff88" stroke-width="2"/></svg></div>
+            <div class="vip-feat-title">AI AIM ENGINE</div>
+            <div class="vip-feat-desc">Tối ưu độ chính xác điều khiển theo AI</div>
+          </div>
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" fill="#FFD70022"/></svg></div>
+            <div class="vip-feat-title">TURBO FRAME</div>
+            <div class="vip-feat-desc">Tăng FPS tối đa, giảm drop frame</div>
+          </div>
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7L12 2z" stroke="#00aaff" stroke-width="2" fill="#00aaff11"/><path d="M9 12l2 2 4-4" stroke="#00aaff" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div class="vip-feat-title">THERMAL AI</div>
+            <div class="vip-feat-desc">Kiểm soát nhiệt độ thông minh 24/7</div>
+          </div>
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="1.5"/><path d="M12 3c-2 3-3 6-3 9s1 6 3 9M12 3c2 3 3 6 3 9s-1 6-3 9M3 12h18" stroke="#00ff88" stroke-width="1.5"/></svg></div>
+            <div class="vip-feat-title">NET ACCELERATOR</div>
+            <div class="vip-feat-desc">Giảm ping, tối ưu kết nối game</div>
+          </div>
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="#ff6b35" stroke-width="2" fill="#ff6b3522"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke="#ff6b35" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div class="vip-feat-title">SOUND ENHANCER</div>
+            <div class="vip-feat-desc">Nâng cao âm thanh định hướng</div>
+          </div>
+          <div class="vip-feat-card">
+            <div class="vip-feat-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#aa88ff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+            <div class="vip-feat-title">DEEP ANALYTICS</div>
+            <div class="vip-feat-desc">Phân tích hiệu năng chuyên sâu</div>
+          </div>
+        </div>
+
+        <div class="vip-cta-section">
+          <div class="vip-price">
+            <span class="price-label">VIP ACCESS</span>
+            <span class="price-val">MỞ KHÓA CỤC BỘ</span>
+          </div>
+          <button class="vip-cta-btn" onclick="showKeyModal()">
+            <span>NHẬP MẬT KHẨU MỞ KHÓA VIP</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-aimlab">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">AIM LAB</div>
+          <div class="section-sub">Hỗ trợ kéo tâm Free Fire</div>
+        </div>
+
+
+        <div class="aim-status-card">
+          <div class="aim-crosshair-wrap">
+            <div class="aim-crosshair" id="aim-crosshair-preview">
+              <div class="ch-ring"></div>
+              <div class="ch-h"></div><div class="ch-v"></div><div class="ch-dot"></div>
+            </div>
+          </div>
+          <div class="aim-status-info">
+            <div class="aim-status-badge" id="aim-status-badge">● READY</div>
+            <div class="aim-mode-label" id="aim-mode-label">Chế độ: Cân bằng</div>
+            <div class="aim-score-row">
+              <span class="aim-score-lbl">AIM SCORE</span>
+              <span class="aim-score-val" id="aim-score-val">78</span>
+            </div>
+          </div>
+          <button class="aim-apply-btn-mini" onclick="applyAimSettings()">APPLY</button>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><rect x="3" y="11" width="18" height="11" rx="2" stroke="#00ff88" stroke-width="2" fill="#00ff8811"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#00ff88" stroke-width="2"/></svg>Aim Lock — Khoá tâm</div>
+        <div class="aimlock-grid">
+          <button class="aimlock-btn" id="al-v1" onclick="setAimLock(this,'v1')">
+            <span class="al-ver">v1</span><span class="al-name">Nhẹ</span><span class="al-desc">Hỗ trợ nhẹ</span>
+          </button>
+          <button class="aimlock-btn" id="al-v2" onclick="setAimLock(this,'v2')">
+            <span class="al-ver">v2</span><span class="al-name">Vừa</span><span class="al-desc">Cân bằng</span>
+          </button>
+          <button class="aimlock-btn active" id="al-v3" onclick="setAimLock(this,'v3')">
+            <span class="al-ver">v3</span><span class="al-name">Mạnh</span><span class="al-desc">Bám tốt</span>
+          </button>
+          <button class="aimlock-btn" id="al-v4" onclick="setAimLock(this,'v4')">
+            <span class="al-ver">v4</span><span class="al-name">MAX</span><span class="al-desc">Pro lock</span>
+          </button>
+        </div>
+        <div class="aimlock-detail" id="aimlock-detail">
+          <div class="ald-row"><span>Phạm vi khóa (Lock radius)</span><span class="ald-val" id="al-radius">35px</span></div>
+          <div class="ald-row"><span>Tốc độ bám (Track speed)</span><span class="ald-val" id="al-speed">Medium</span></div>
+          <div class="ald-row"><span>Ưu tiên (Priority)</span><span class="ald-val" id="al-priority">Đầu + Ngực</span></div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5l6.74-6.76z" stroke="#00ff88" stroke-width="2"/><path d="M16 8L2 22M17.5 15H9" stroke="#00ff88" stroke-width="2"/></svg>Nhẹ tâm — Smooth Aim</div>
+        <div class="smooth-card">
+          <div class="smooth-preview-row">
+            <div class="smooth-bar-wrap">
+              <div class="smooth-bar-track">
+                <div class="smooth-bar-fill" id="smooth-fill" style="width:60%"></div>
+              </div>
+              <div class="smooth-labels"><span>Cứng</span><span>Mượt</span></div>
+            </div>
+            <span class="smooth-pct" id="smooth-pct">60%</span>
+          </div>
+          <input type="range" min="0" max="100" value="60" class="sens-slider smooth-slider" oninput="updateSmooth(this.value)">
+          <div class="smooth-presets">
+            <button class="smooth-pre-btn" onclick="setSmooth(this,20)">Chắc tay</button>
+            <button class="smooth-pre-btn active" onclick="setSmooth(this,60)">Cân bằng</button>
+            <button class="smooth-pre-btn" onclick="setSmooth(this,85)">Siêu mượt</button>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><rect x="3" y="8" width="18" height="13" rx="2" stroke="#00ff88" stroke-width="2"/><path d="M8 8V6a4 4 0 018 0v2" stroke="#00ff88" stroke-width="2"/><circle cx="9" cy="14" r="1.5" fill="#00ff88"/><circle cx="15" cy="14" r="1.5" fill="#00ff88"/><path d="M9 18h6" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/></svg>Aim Assist — Hỗ trợ ngắm</div>
+        <div class="assist-card">
+          <div class="assist-toggle-row">
+            <div><div class="assist-title">Aim Assist</div><div class="assist-sub">Hỗ trợ kéo tâm tự nhiên khi ngắm</div></div>
+            <label class="toggle"><input type="checkbox" id="assist-toggle" checked onchange="toggleAssist(this)"><span class="toggle-track"></span></label>
+          </div>
+          <div class="assist-options" id="assist-options">
+            <div class="assist-opt-row">
+              <span>Phạm vi hỗ trợ</span>
+              <div class="assist-lvl-btns">
+                <button class="assist-lvl active" onclick="setAssistLevel(this,'low')">Thấp</button>
+                <button class="assist-lvl" onclick="setAssistLevel(this,'mid')">Trung</button>
+                <button class="assist-lvl" onclick="setAssistLevel(this,'high')">Cao</button>
+              </div>
+            </div>
+            <div class="assist-opt-row">
+              <span>Ưu tiên mục tiêu</span>
+              <div class="assist-lvl-btns">
+                <button class="assist-target active" onclick="setAssistTarget(this,'head')">Đầu</button>
+                <button class="assist-target" onclick="setAssistTarget(this,'body')">Ngực</button>
+                <button class="assist-target" onclick="setAssistTarget(this,'auto')">Auto</button>
+              </div>
+            </div>
+            <div class="assist-opt-row">
+              <span>Kích hoạt khi</span>
+              <div class="assist-lvl-btns">
+                <button class="assist-when active" onclick="setAssistWhen(this,'ads')">ADS</button>
+                <button class="assist-when" onclick="setAssistWhen(this,'always')">Luôn</button>
+                <button class="assist-when" onclick="setAssistWhen(this,'scope')">Scope</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M18 11V8a2 2 0 10-4 0v3M14 11V6a2 2 0 10-4 0v5M10 11V8a2 2 0 10-4 0v8a6 6 0 0012 0v-5a2 2 0 10-4 0v2" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/></svg>Aim Hold — Giữ tâm</div>
+        <div class="hold-card">
+          <div class="hold-toggle-row">
+            <div><div class="hold-title">Aim Hold Mode</div><div class="hold-sub">Giữ tâm ổn định khi bắn liên tục</div></div>
+            <label class="toggle"><input type="checkbox" id="hold-toggle" onchange="toggleHold(this)"><span class="toggle-track"></span></label>
+          </div>
+          <div class="hold-options" id="hold-options" style="display:none;">
+            <div class="sens-row" style="margin-top:12px;">
+              <span class="sens-label">Độ giữ (Hold strength) <span class="sens-val" id="sv-hold">70</span></span>
+              <input type="range" min="0" max="100" value="70" class="sens-slider" oninput="updateSens('hold',this.value)">
+            </div>
+            <div class="hold-mode-row">
+              <span class="gyro-mode-lbl">Chế độ giữ:</span>
+              <div class="gyro-mode-btns">
+                <button class="gyro-mode-btn active" onclick="setHoldMode(this,'tap')">Nhấn giữ</button>
+                <button class="gyro-mode-btn" onclick="setHoldMode(this,'toggle')">Bật/Tắt</button>
+                <button class="gyro-mode-btn" onclick="setHoldMode(this,'auto')">Tự động</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M4 6h16M4 12h16M4 18h16" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="6" r="2" fill="#00ff88"/><circle cx="16" cy="12" r="2" fill="#00ff88"/><circle cx="10" cy="18" r="2" fill="#00ff88"/></svg>Nhạy — Sensitivity Tuning</div>
+        <div class="sens-preset-grid">
+          <button class="sens-preset-btn active" onclick="applySensPreset(this,'balanced')">
+            <span class="sp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M3 12h4l2 6H5M15 12h4l2 6h-4" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sp-name">Cân bằng</span><span class="sp-desc">Balanced</span>
+          </button>
+          <button class="sens-preset-btn" onclick="applySensPreset(this,'sniper')">
+            <span class="sp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#00ff88"/></svg></span><span class="sp-name">Sniper</span><span class="sp-desc">Ít giật</span>
+          </button>
+          <button class="sens-preset-btn" onclick="applySensPreset(this,'rush')">
+            <span class="sp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#FFD700" stroke-width="2" fill="#FFD70022"/></svg></span><span class="sp-name">Rush</span><span class="sp-desc">Phản xạ nhanh</span>
+          </button>
+          <button class="sens-preset-btn" onclick="applySensPreset(this,'pro')">
+            <span class="sp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 19h20M3 9l4 4 5-8 5 8 4-4-2 10H5L3 9z" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="sp-name">Pro</span><span class="sp-desc">Kéo tâm chuẩn</span>
+          </button>
+        </div>
+        <div class="sens-sliders">
+          <div class="sens-row">
+            <span class="sens-label">Tổng quát <span class="sens-val" id="sv-general">100</span></span>
+            <input type="range" min="1" max="200" value="100" id="sr-general" class="sens-slider" oninput="updateSens('general',this.value)">
+          </div>
+          <div class="sens-row">
+            <span class="sens-label">ADS <span class="sens-val" id="sv-ads">80</span></span>
+            <input type="range" min="1" max="200" value="80" id="sr-ads" class="sens-slider" oninput="updateSens('ads',this.value)">
+          </div>
+          <div class="sens-row">
+            <span class="sens-label">Scope 2x <span class="sens-val" id="sv-scope2">65</span></span>
+            <input type="range" min="1" max="200" value="65" id="sr-scope2" class="sens-slider" oninput="updateSens('scope2',this.value)">
+          </div>
+          <div class="sens-row">
+            <span class="sens-label">Scope 4x <span class="sens-val" id="sv-scope4">50</span></span>
+            <input type="range" min="1" max="200" value="50" id="sr-scope4" class="sens-slider" oninput="updateSens('scope4',this.value)">
+          </div>
+          <div class="sens-row">
+            <span class="sens-label">Scope 8x <span class="sens-val" id="sv-scope8">35</span></span>
+            <input type="range" min="1" max="200" value="35" id="sr-scope8" class="sens-slider" oninput="updateSens('scope8',this.value)">
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><circle cx="12" cy="10" r="6" stroke="#ff4d6a" stroke-width="2"/><path d="M9 10a1 1 0 102 0 1 1 0 00-2 0zM13 10a1 1 0 102 0 1 1 0 00-2 0z" fill="#ff4d6a"/><path d="M9 14h2v2H9zM13 14h2v2h-2zM8 20h8" stroke="#ff4d6a" stroke-width="2" stroke-linecap="round"/></svg>Bám đầu — Head Tracking</div>
+        <div class="headlock-card">
+          <div class="headlock-visual">
+            <div class="headlock-target" id="headlock-target">
+              <div class="ht-head"></div>
+              <div class="ht-cross ht-cross-h"></div>
+              <div class="ht-cross ht-cross-v"></div>
+              <div class="ht-ring" id="ht-ring"></div>
+            </div>
+            <div class="headlock-right">
+              <div class="headlock-toggle-row">
+                <div>
+                  <div class="hold-title">Head Lock</div>
+                  <div class="hold-sub">Khoá tâm vào đầu đối thủ</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="headlock-toggle" onchange="toggleHeadLock(this)"><span class="toggle-track"></span></label>
+              </div>
+              <div class="headlock-lvl-wrap" id="headlock-lvl-wrap">
+                <div class="gyro-mode-lbl" style="margin-top:10px;">Cấp độ bám:</div>
+                <div class="headlock-lvl-row">
+                  <button class="hl-lvl-btn active" onclick="setHeadLockLevel(this,1)">Lv1</button>
+                  <button class="hl-lvl-btn" onclick="setHeadLockLevel(this,2)">Lv2</button>
+                  <button class="hl-lvl-btn" onclick="setHeadLockLevel(this,3)">Lv3</button>
+                  <button class="hl-lvl-btn" onclick="setHeadLockLevel(this,4)">Lv4</button>
+                  <button class="hl-lvl-btn" onclick="setHeadLockLevel(this,5)">MAX</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="headlock-stats" id="headlock-stats">
+            <div class="hs-item"><span>Vùng bắt đầu (Zone)</span><span class="hs-val" id="hl-zone">±20px</span></div>
+            <div class="hs-item"><span>Tốc độ bám (Speed)</span><span class="hs-val" id="hl-speed">Nhẹ</span></div>
+            <div class="hs-item"><span>Độ chính xác (Accuracy)</span><span class="hs-val" id="hl-acc">85%</span></div>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c-2 0-4-4-4-9s2-9 4-9m0 18c2 0 4-4 4-9s-2-9-4-9m-9 9a9 9 0 019-9" stroke="#00aaff" stroke-width="2"/></svg>Gyroscope — Con quay hồi chuyển</div>
+        <div class="gyro-card">
+          <div class="gyro-toggle-row">
+            <div><div class="gyro-title">Bật Gyroscope Aim</div><div class="gyro-sub">Nghiêng máy để kéo tâm</div></div>
+            <label class="toggle"><input type="checkbox" id="gyro-toggle" onchange="toggleGyro(this)"><span class="toggle-track"></span></label>
+          </div>
+          <div class="gyro-options" id="gyro-options" style="display:none;">
+            <div class="sens-row">
+              <span class="sens-label">Nhạy dọc <span class="sens-val" id="sv-gyro-v">60</span></span>
+              <input type="range" min="1" max="150" value="60" id="sr-gyro-v" class="sens-slider gyro-slider" oninput="updateSens('gyro-v',this.value)">
+            </div>
+            <div class="sens-row">
+              <span class="sens-label">Nhạy ngang <span class="sens-val" id="sv-gyro-h">55</span></span>
+              <input type="range" min="1" max="150" value="55" id="sr-gyro-h" class="sens-slider gyro-slider" oninput="updateSens('gyro-h',this.value)">
+            </div>
+            <div class="gyro-mode-row">
+              <span class="gyro-mode-lbl">Kích hoạt:</span>
+              <div class="gyro-mode-btns">
+                <button class="gyro-mode-btn active" onclick="setGyroMode(this,'always')">Luôn bật</button>
+                <button class="gyro-mode-btn" onclick="setGyroMode(this,'ads')">Khi ADS</button>
+                <button class="gyro-mode-btn" onclick="setGyroMode(this,'scope')">Khi scope</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#FFD700" stroke-width="2" fill="#FFD70022"/></svg>Touch Latency — Giảm lag chạm</div>
+        <div class="touch-latency-card">
+          <div class="tl-gauge-row">
+            <div class="tl-gauge">
+              <svg viewBox="0 0 80 50" width="90">
+                <path d="M10 45 A35 35 0 0 1 70 45" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/>
+                <path d="M10 45 A35 35 0 0 1 70 45" fill="none" stroke="#00ff88" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="110" id="tl-gauge-arc" stroke-dashoffset="40"/>
+              </svg>
+              <div class="tl-gauge-val" id="tl-gauge-val">12ms</div>
+            </div>
+            <div class="tl-info">
+              <div class="tl-info-title">Touch Latency</div>
+              <div class="tl-info-sub" id="tl-status-text">TỐT — Good</div>
+              <button class="tl-optimize-btn" onclick="optimizeTouchLatency()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:4px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.4"/></svg>TỐI ƯU NGAY</button>
+            </div>
+          </div>
+          <div class="tl-options">
+            <div class="tl-opt-row"><span>Multi-touch nhanh</span><label class="toggle"><input type="checkbox" checked onchange="showToast('Multi-touch '+(this.checked?'bật':'tắt'))"><span class="toggle-track"></span></label></div>
+            <div class="tl-opt-row"><span>Lọc chạm nhầm</span><label class="toggle"><input type="checkbox" checked onchange="showToast('Lọc chạm '+(this.checked?'bật':'tắt'))"><span class="toggle-track"></span></label></div>
+            <div class="tl-opt-row"><span>Tăng tốc điểm chạm</span><label class="toggle"><input type="checkbox" onchange="showToast('Touch boost '+(this.checked?'bật':'tắt'))"><span class="toggle-track"></span></label></div>
+          </div>
+        </div>
+
+
+        <div class="aim-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M18 11V8a2 2 0 10-4 0v3M14 11V6a2 2 0 10-4 0v5M10 11V8a2 2 0 10-4 0v8a6 6 0 0012 0v-5a2 2 0 10-4 0v2" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/></svg>Layout Ngón Tay</div>
+        <div class="layout-grid">
+          <button class="layout-btn" onclick="selectLayout(this,'2')">
+            <div class="layout-fingers"><div class="finger f-thumb-l"></div><div class="finger f-thumb-r"></div></div>
+            <span class="layout-name">2 Ngón</span><span class="layout-desc">Người mới</span>
+          </button>
+          <button class="layout-btn" onclick="selectLayout(this,'3')">
+            <div class="layout-fingers"><div class="finger f-thumb-l"></div><div class="finger f-index"></div><div class="finger f-thumb-r"></div></div>
+            <span class="layout-name">3 Ngón</span><span class="layout-desc">Phổ biến</span>
+          </button>
+          <button class="layout-btn active" onclick="selectLayout(this,'4')">
+            <div class="layout-fingers"><div class="finger f-thumb-l"></div><div class="finger f-index-l"></div><div class="finger f-index-r"></div><div class="finger f-thumb-r"></div></div>
+            <span class="layout-name">4 Ngón</span><span class="layout-desc">Pro aim</span>
+          </button>
+        </div>
+        <div class="layout-tips" id="layout-tips">
+          <div class="tip-title">💡 Mẹo 4 ngón:</div>
+          <div class="tip-text">Ngón cái trái: di chuyển · Ngón cái phải: bắn · Trỏ trái: nhảy/crouch · Trỏ phải: scope — Kéo tâm mượt hơn 40%</div>
+        </div>
+
+
+        <button class="aim-apply-btn-full" onclick="applyAimSettings()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          ÁP DỤNG TẤT CẢ CÀI ĐẶT AIM
+        </button>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-settings">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">SETTINGS</div>
+          <div class="section-sub">Cài đặt hệ thống</div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Appearance / Giao diện</div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <div class="settings-item-name">Dark Mode</div>
+              <div class="settings-item-desc">Nền tối gaming</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="s-dark" checked onchange="applySettings()"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <div class="settings-item-name">Animations</div>
+              <div class="settings-item-desc">Hiệu ứng chuyển động</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="s-anim" checked onchange="applySettings()"><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">System / Hệ thống</div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <div class="settings-item-name">Sound Effects</div>
+              <div class="settings-item-desc">Âm thanh thông báo</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="s-sound" checked onchange="applySettings()"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <div class="settings-item-name">Auto Boost</div>
+              <div class="settings-item-desc">Tự động tối ưu khi mở app</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="s-auto" onchange="applySettings()"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <div class="settings-item-name">Notifications</div>
+              <div class="settings-item-desc">Thông báo hệ thống</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="s-notif" checked onchange="applySettings()"><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">About / Thông tin</div>
+          <div class="settings-item static">
+            <span class="settings-item-name">App</span>
+            <span class="settings-item-val">SperNew Optimize</span>
+          </div>
+          <div class="settings-item static">
+            <span class="settings-item-name">Version</span>
+            <span class="settings-item-val">2.0.1</span>
+          </div>
+          <div class="settings-item static">
+            <span class="settings-item-name">Tier</span>
+            <span class="settings-item-val" id="about-tier">FREE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="page" id="page-admin">
+      <div class="page-scroll">
+
+
+        <div class="admin-hero">
+          <div class="admin-hero-bg"></div>
+          <div class="admin-scan-line"></div>
+          <div class="admin-title-wrap">
+            <div class="admin-badge-tag">DEVELOPER TOOL IOS</div>
+            <div class="admin-page-title">DEVELOPER<br><span>TOOL IOS</span></div>
+          </div>
+        </div>
+
+
+        <div class="admin-avatar-card">
+          <div class="admin-avatar-ring-outer"></div>
+          <div class="admin-avatar-ring-mid"></div>
+          <div class="admin-avatar-frame">
+            <div class="admin-avatar-inner">
+              <div id="admin-avatar-fallback" style="display:flex" class="admin-avatar-fallback">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="4" stroke="#00ff88" stroke-width="2"/>
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="admin-corner admin-corner-tl"></div>
+          <div class="admin-corner admin-corner-tr"></div>
+          <div class="admin-corner admin-corner-bl"></div>
+          <div class="admin-corner admin-corner-br"></div>
+
+
+          <div class="admin-name-block">
+            <div class="admin-name">developer tool ios</div>
+            <div class="admin-status-row">
+              <span class="admin-online-dot"></span>
+              <span class="admin-online-txt">Tool profile</span>
+            </div>
+            <div class="admin-role-badge">IOS TOOL PROFILE</div>
+          </div>
+        </div>
+
+
+        <div class="admin-stats-row">
+          <div class="admin-stat-item">
+            <div class="admin-stat-val">500+</div>
+            <div class="admin-stat-lbl">Người dùng</div>
+          </div>
+          <div class="admin-stat-divider"></div>
+          <div class="admin-stat-item">
+            <div class="admin-stat-val">24/7</div>
+            <div class="admin-stat-lbl">Hỗ trợ</div>
+          </div>
+          <div class="admin-stat-divider"></div>
+          <div class="admin-stat-item">
+            <div class="admin-stat-val">v3.0</div>
+            <div class="admin-stat-lbl">Phiên bản</div>
+          </div>
+        </div>
+
+
+        <div class="admin-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Thông tin liên kết và tên riêng đã được gỡ khỏi tab này.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="bottom-nav">
+    <button class="bnav-btn active" data-page="home" onclick="switchPage('home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-page="features" onclick="switchPage('features')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Features</span>
+    </button>
+    <button class="bnav-btn" data-page="stats" onclick="switchPage('stats')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Stats</span>
+    </button>
+    <button class="bnav-btn" data-page="vip" onclick="switchPage('vip')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="2"/></svg>
+      <span>VIP</span>
+    </button>
+    <button class="bnav-btn" data-page="aimlab" onclick="switchPage('aimlab')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="2"/><line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2"/><line x1="3" y1="12" x2="7" y2="12" stroke="currentColor" stroke-width="2"/><line x1="17" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2"/></svg>
+      <span>AIM LAB</span>
+    </button>
+    <button class="bnav-btn" data-page="admin" onclick="switchPage('admin')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Admin</span>
+    </button>
+    <button class="bnav-btn" data-page="settings" onclick="switchPage('settings')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+
+
+  <div id="toast" class="toast"></div>
+
+
+  <div id="boost-overlay" class="boost-overlay" style="display:none;">
+    <div class="boost-overlay-inner">
+      <div class="boost-overlay-ring"></div>
+      <div class="boost-overlay-text" id="boost-overlay-text">BOOSTING...</div>
+      <div class="boost-overlay-percent" id="boost-overlay-pct">0%</div>
+    </div>
+  </div>
+
+</div>
+
+
+<div id="key-modal">
+  <div class="key-modal-box">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <span class="key-modal-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="#00ff88" stroke-width="2" fill="#00ff8811"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.5" fill="#00ff88"/></svg></span>
+    <div class="key-modal-title">NHẬP MẬT KHẨU VIP</div>
+    <div class="key-modal-sub">Nhập mật khẩu để mở khóa toàn bộ tính năng VIP</div>
+    <input id="key-input" placeholder="Nhập mật khẩu của bạn..."
+      onkeydown="if(event.key==='Enter')activateKey()">
+    <div id="key-msg"></div>
+    <button id="activate-btn" onclick="activateKey()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.3"/></svg>KÍCH HOẠT</button>
+    <div class="key-modal-lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:4px"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2"/></svg>MỞ KHÓA CỤC BỘ</div>
+  </div>
+</div>
+
+<script>
+
+
+
+
+
+
+(() => {
+  const prevent = e => e.preventDefault();
+  ['contextmenu','selectstart','dragstart','copy','cut'].forEach(ev =>
+    document.addEventListener(ev, prevent, { passive: false })
+  );
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['a','c','x'].includes(e.key.toLowerCase()))
+      e.preventDefault();
+  }, { passive: false });
+})();
+
+
+
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+function playSound(type) {
+  try {
+    const s = document.getElementById('s-sound');
+    if (s && !s.checked) return;
+    const ctx = getAudioCtx();
+    const g = ctx.createGain();
+    g.connect(ctx.destination);
+
+    if (type === 'click') {
+
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(880, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.08);
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+      o.connect(g);
+      o.start(ctx.currentTime);
+      o.stop(ctx.currentTime + 0.1);
+    } else if (type === 'toggle-on') {
+      const o = ctx.createOscillator();
+      o.type = 'square';
+      o.frequency.setValueAtTime(600, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.12);
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+      o.connect(g);
+      o.start(); o.stop(ctx.currentTime + 0.15);
+    } else if (type === 'toggle-off') {
+      const o = ctx.createOscillator();
+      o.type = 'square';
+      o.frequency.setValueAtTime(500, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + 0.1);
+      g.gain.setValueAtTime(0.07, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+      o.connect(g);
+      o.start(); o.stop(ctx.currentTime + 0.12);
+    } else if (type === 'boost') {
+
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(200, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.5);
+      g.gain.setValueAtTime(0.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+      o.connect(g);
+      o.start(); o.stop(ctx.currentTime + 0.5);
+    } else if (type === 'success') {
+
+      [523, 659, 784].forEach((f, i) => {
+        const o = ctx.createOscillator();
+        o.type = 'sine'; o.frequency.value = f;
+        const gg = ctx.createGain();
+        gg.gain.setValueAtTime(0, ctx.currentTime + i * 0.08);
+        gg.gain.linearRampToValueAtTime(0.1, ctx.currentTime + i * 0.08 + 0.04);
+        gg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.2);
+        o.connect(gg); gg.connect(ctx.destination);
+        o.start(ctx.currentTime + i * 0.08);
+        o.stop(ctx.currentTime + i * 0.08 + 0.25);
+      });
+    } else if (type === 'nav') {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(440, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.06);
+      g.gain.setValueAtTime(0.1, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+      o.connect(g); o.start(); o.stop(ctx.currentTime + 0.08);
+    } else if (type === 'error') {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(300, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.2);
+      g.gain.setValueAtTime(0.1, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      o.connect(g); o.start(); o.stop(ctx.currentTime + 0.22);
+    }
+  } catch(e) {}
+}
+
+
+function addRipple(btn, e) {
+  const existing = btn.querySelector('.ripple-wave');
+  if (existing) existing.remove();
+  const rect = btn.getBoundingClientRect();
+  const x = (e.clientX || rect.left + rect.width/2) - rect.left;
+  const y = (e.clientY || rect.top + rect.height/2) - rect.top;
+  const r = document.createElement('span');
+  r.className = 'ripple-wave';
+  r.style.cssText = `left:${x}px;top:${y}px`;
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}
+
+
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('button, .bnav-btn, .qa-btn, .aimlock-btn, .sens-preset-btn, .layout-btn, .assist-lvl, .assist-target, .assist-when, .gyro-mode-btn, .hl-lvl-btn, .smooth-pre-btn, .tl-optimize-btn');
+  if (!btn) return;
+  if (btn.classList.contains('bnav-btn')) {
+    playSound('nav');
+  } else if (btn.id === 'boost-btn' || btn.classList.contains('aim-apply-btn-full') || btn.classList.contains('aim-apply-btn-mini')) {
+    playSound('boost');
+  } else {
+    playSound('click');
+  }
+  addRipple(btn, e);
+}, true);
+
+
+document.addEventListener('change', function(e) {
+  if (e.target.type === 'checkbox') {
+    playSound(e.target.checked ? 'toggle-on' : 'toggle-off');
+  }
+}, true);
+
+
+
+const splashMessages = [
+  'INITIALIZING SYSTEM...',
+  'LOADING AI ENGINE...',
+  'CALIBRATING SENSORS...',
+  'SCANNING DEVICE...',
+  'OPTIMIZING MEMORY...',
+  'READY.',
+];
+
+window.addEventListener('DOMContentLoaded', () => {
+
+  const pc = document.getElementById('splash-particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      bottom: ${Math.random()*30}%;
+      animation-duration: ${2 + Math.random()*3}s;
+      animation-delay: ${Math.random()*3}s;
+      width: ${1 + Math.random()*2}px;
+      height: ${1 + Math.random()*2}px;
+    `;
+    pc.appendChild(p);
+  }
+
+
+  const fill = document.getElementById('splash-loader-fill');
+  const text = document.getElementById('splash-loader-text');
+  let pct = 0;
+  let msgIdx = 0;
+  const interval = setInterval(() => {
+    pct += Math.random() * 18 + 5;
+    if (pct > 100) pct = 100;
+    fill.style.width = pct + '%';
+    const mIdx = Math.floor((pct / 100) * (splashMessages.length - 1));
+    if (mIdx !== msgIdx) {
+      msgIdx = mIdx;
+      text.textContent = splashMessages[Math.min(msgIdx, splashMessages.length - 1)];
+    }
+    if (pct >= 100) {
+      clearInterval(interval);
+      text.textContent = 'READY.';
+      setTimeout(hideSplash, 600);
+    }
+  }, 180);
+});
+
+function hideSplash() {
+  const splash = document.getElementById('splash-screen');
+  const app = document.getElementById('app');
+  splash.style.transition = 'opacity .6s ease';
+  splash.style.opacity = '0';
+  setTimeout(() => {
+    splash.style.display = 'none';
+    app.style.display = 'flex';
+    initApp();
+  }, 600);
+}
+
+
+function initApp() {
+  buildFeatures();
+  startStats();
+  startRealtimeGraphs();
+  animateScoreRing(78);
+  document.getElementById('perf-score').textContent = '78';
+  document.getElementById('perf-grade').textContent = 'GOOD — Tốt';
+  checkSavedKey();
+}
+
+
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  document.querySelectorAll(`[data-page="${id}"]`).forEach(b => b.classList.add('active'));
+}
+
+
+const svgIcon = {
+  fps: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#00ff88" stroke-width="2" fill="#00ff8822"/></svg>`,
+  ram: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="10" rx="2" stroke="#00aaff" stroke-width="2" fill="#00aaff11"/><path d="M6 7V5M10 7V5M14 7V5M18 7V5M6 17v2M10 17v2M14 17v2M18 17v2" stroke="#00aaff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  thermal: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" stroke="#ff6b35" stroke-width="2" fill="#ff6b3511"/></svg>`,
+  network: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M1 6s4-4 11-4 11 4 11 4M5 10s2.5-2.5 7-2.5S19 10 19 10M9 14s1-1 3-1 3 1 3 1M12 18v1" stroke="#aa88ff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  battery: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="16" height="10" rx="2" stroke="#00ff88" stroke-width="2" fill="#00ff8811"/><path d="M22 11v2" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/><path d="M6 12h8" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/></svg>`,
+  aim: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#00ff88" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="#00ff88"/></svg>`,
+  turbo: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#FFD700" stroke-width="2" fill="#FFD70022"/></svg>`,
+  shield: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7L12 2z" stroke="#00aaff" stroke-width="2" fill="#00aaff11"/><path d="M9 12l2 2 4-4" stroke="#00aaff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  globe: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ff88" stroke-width="1.5"/><path d="M12 3c-2 3-3 6-3 9s1 6 3 9M12 3c2 3 3 6 3 9s-1 6-3 9M3 12h18" stroke="#00ff88" stroke-width="1.5"/></svg>`,
+  sound: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="#ff6b35" stroke-width="2" fill="#ff6b3511"/><path d="M15.54 8.46a5 5 0 010 7.07" stroke="#ff6b35" stroke-width="2" stroke-linecap="round"/></svg>`,
+  chart: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#aa88ff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+};
+
+const freeFeatures = [
+  { icon: svgIcon.fps, name: 'FPS Stabilizer', desc: 'Ổn định khung hình / Frame stabilization', id: 'fps-stab' },
+  { icon: svgIcon.ram, name: 'RAM Cleaner', desc: 'Dọn RAM nhanh / Quick memory clean', id: 'ram-clean' },
+  { icon: svgIcon.thermal, name: 'Thermal Monitor', desc: 'Theo dõi nhiệt độ / Temperature tracking', id: 'thermal' },
+  { icon: svgIcon.network, name: 'Network Monitor', desc: 'Theo dõi mạng / Network tracking', id: 'net-mon' },
+  { icon: svgIcon.battery, name: 'Battery Saver', desc: 'Tiết kiệm pin / Battery optimization', id: 'bat-save' },
+];
+const vipFeatures = [
+  { icon: svgIcon.aim, name: 'AI Aim Engine', desc: 'Tối ưu điều khiển AI / AI control optimizer', id: 'aim-eng' },
+  { icon: svgIcon.turbo, name: 'Turbo Frame', desc: 'Tăng FPS tối đa / Maximum FPS boost', id: 'turbo' },
+  { icon: svgIcon.shield, name: 'Thermal AI Guard', desc: 'Kiểm soát nhiệt AI / AI thermal control', id: 'therm-ai' },
+  { icon: svgIcon.globe, name: 'Net Accelerator', desc: 'Giảm ping / Ping reducer', id: 'net-acc' },
+  { icon: svgIcon.sound, name: 'Sound Enhancer', desc: 'Tăng âm thanh định hướng / Directional audio', id: 'sound-en' },
+  { icon: svgIcon.chart, name: 'Deep Analytics', desc: 'Phân tích chuyên sâu / Deep analytics', id: 'analytics' },
+];
+
+function buildFeatures() {
+  buildFeatList('feature-list-free', freeFeatures, false);
+  buildFeatList('feature-list-vip', vipFeatures, true);
+}
+
+function buildFeatList(containerId, features, isVip) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  features.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'feat-item';
+    item.innerHTML = `
+      <div class="feat-icon" style="display:flex;align-items:center;justify-content:center">${f.icon}</div>
+      <div class="feat-info">
+        <div class="feat-name">${f.name}</div>
+        <div class="feat-desc">${f.desc}</div>
+      </div>
+      <label class="toggle feat-toggle">
+        <input type="checkbox" id="feat-${f.id}" ${isVip ? '' : 'onchange="onFeatureToggle(this, \'' + f.name + '\')"'}>
+        <span class="toggle-track"></span>
+      </label>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function onFeatureToggle(el, name) {
+  showToast(el.checked ? `${name} enabled` : `${name} disabled`);
+}
+
+
+let statsInterval = null;
+const statsHistory = { fps: [], cpu: [], ram: [], temp: [] };
+
+function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+let fpsTarget = 60, cpuTarget = 35, ramTarget = 55, tempTarget = 42;
+
+function startStats() {
+  updateStats();
+  statsInterval = setInterval(updateStats, 1200);
+}
+
+function updateStats() {
+  fpsTarget = lerp(fpsTarget, rand(45, 90), .3);
+  cpuTarget = lerp(cpuTarget, rand(20, 75), .3);
+  ramTarget = lerp(ramTarget, rand(40, 80), .3);
+  tempTarget = lerp(tempTarget, rand(35, 65), .3);
+
+  const fps = Math.round(fpsTarget);
+  const cpu = Math.round(cpuTarget);
+  const ram = Math.round(ramTarget);
+  const temp = Math.round(tempTarget);
+
+
+  setStatCard('fps', fps, '', fps >= 60 ? 'SMOOTH' : fps >= 45 ? 'NORMAL' : 'LOW', (fps / 120) * 100);
+  setStatCard('cpu', cpu, '%', cpu < 50 ? 'NORMAL' : cpu < 70 ? 'HIGH' : 'CRITICAL', cpu);
+  setStatCard('ram', ram, '%', ram < 60 ? 'OK' : ram < 75 ? 'HIGH' : 'FULL', ram);
+  setStatCard('temp', temp, '°', temp < 45 ? 'COOL' : temp < 55 ? 'WARM' : 'HOT', (temp / 80) * 100);
+
+
+  const score = Math.round(((fps / 90) * 30 + ((100 - cpu) / 100) * 25 + ((100 - ram) / 100) * 25 + ((80 - temp) / 80) * 20));
+  const clampedScore = Math.min(99, Math.max(10, score));
+  document.getElementById('perf-score').textContent = clampedScore;
+  document.getElementById('perf-grade').textContent = clampedScore >= 80 ? 'EXCELLENT — Xuất sắc'
+    : clampedScore >= 65 ? 'GOOD — Tốt'
+    : clampedScore >= 50 ? 'NORMAL — Bình thường'
+    : 'LOW — Cần tối ưu';
+  animateScoreRing(clampedScore);
+
+
+  document.getElementById('rt-fps').textContent = fps;
+  document.getElementById('rt-cpu').textContent = cpu + '%';
+  document.getElementById('rt-ram').textContent = ram + '%';
+  document.getElementById('rt-temp').textContent = temp + '°';
+
+
+  ['fps','cpu','ram','temp'].forEach(k => {
+    const v = k === 'fps' ? fps : k === 'cpu' ? cpu : k === 'ram' ? ram : temp;
+    statsHistory[k].push(v);
+    if (statsHistory[k].length > 20) statsHistory[k].shift();
+    updateMinMaxAvg(k, statsHistory[k]);
+  });
+
+
+  document.getElementById('net-down').textContent = (Math.random() * 5 + .5).toFixed(1) + ' MB/s';
+  document.getElementById('net-up').textContent = (Math.random() * 1 + .1).toFixed(1) + ' MB/s';
+  document.getElementById('net-ping').textContent = rand(8, 45) + ' ms';
+}
+
+function setStatCard(key, val, suffix, statusText, pct) {
+  const elVal = document.getElementById('val-' + key);
+  const elBar = document.getElementById('bar-' + key);
+  const elStatus = document.getElementById('status-' + key);
+  if (elVal) elVal.innerHTML = val + (suffix ? `<span>${suffix}</span>` : '');
+  if (elBar) elBar.style.width = Math.min(100, pct) + '%';
+  if (elStatus) elStatus.textContent = statusText;
+}
+
+function updateMinMaxAvg(key, arr) {
+  if (!arr.length) return;
+  const min = Math.min(...arr);
+  const max = Math.max(...arr);
+  const avg = Math.round(arr.reduce((a,b) => a+b, 0) / arr.length);
+  const suffix = key === 'fps' ? '' : key === 'temp' ? '°' : '%';
+  const el = (id) => document.getElementById(id);
+  if (el(`rt-${key}-min`)) el(`rt-${key}-min`).textContent = min + suffix;
+  if (el(`rt-${key}-max`)) el(`rt-${key}-max`).textContent = max + suffix;
+  if (el(`rt-${key}-avg`)) el(`rt-${key}-avg`).textContent = avg + suffix;
+}
+
+
+const graphColors = {
+  fps: '#00ff88', cpu: '#ffe94d', ram: '#4df0ff', temp: '#ff4d6a'
+};
+
+function startRealtimeGraphs() {
+  ['fps','cpu','ram','temp'].forEach(k => {
+    const container = document.getElementById('graph-' + k);
+    if (!container) return;
+    for (let i = 0; i < 20; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'graph-bar';
+      bar.style.background = graphColors[k] + '55';
+      bar.style.height = '2px';
+      container.appendChild(bar);
+    }
+  });
+  setInterval(updateGraphs, 1200);
+}
+
+function updateGraphs() {
+  ['fps','cpu','ram','temp'].forEach(k => {
+    const container = document.getElementById('graph-' + k);
+    if (!container) return;
+    const bars = container.querySelectorAll('.graph-bar');
+    const history = statsHistory[k];
+    if (!history.length) return;
+    const maxVal = k === 'fps' ? 120 : k === 'temp' ? 80 : 100;
+    bars.forEach((bar, i) => {
+      const val = history[i] || 0;
+      const pct = (val / maxVal) * 100;
+      bar.style.height = Math.max(2, pct * 0.4) + 'px';
+      const isLast = i === history.length - 1;
+      bar.style.background = isLast ? graphColors[k] : graphColors[k] + '44';
+      bar.style.boxShadow = isLast ? `0 0 4px ${graphColors[k]}` : 'none';
+    });
+  });
+}
+
+
+function animateScoreRing(score) {
+  const circle = document.getElementById('score-ring-circle');
+  if (!circle) return;
+  const circumference = 2 * Math.PI * 32;
+  const offset = circumference - (score / 100) * circumference;
+  circle.style.strokeDashoffset = offset;
+  circle.style.stroke = score >= 80 ? '#00ff88' : score >= 60 ? '#ffe94d' : '#ff4d6a';
+}
+
+
+function runBoost() {
+  playSound('boost');
+  const overlay = document.getElementById('boost-overlay');
+  const text = document.getElementById('boost-overlay-text');
+  const pct = document.getElementById('boost-overlay-pct');
+  overlay.style.display = 'flex';
+  let p = 0;
+  const msgs = ['SCANNING MEMORY...','CLEARING CACHE...','OPTIMIZING FPS...','APPLYING TWEAKS...','DONE!'];
+  const iv = setInterval(() => {
+    p += rand(8, 18);
+    if (p > 100) p = 100;
+    pct.textContent = p + '%';
+    text.textContent = msgs[Math.floor((p / 100) * (msgs.length - 1))];
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        showToast('✅ Boost complete! System optimized.');
+      }, 500);
+    }
+  }, 200);
+}
+
+
+const qaMessages = {
+  clear: '🧹 RAM cleared — 512MB freed',
+  cool: '❄️ Cooling mode activated',
+  boost: '⚡ FPS boost applied',
+  network: '🌐 Network optimized — ping reduced',
+};
+function quickAction(type) {
+  showToast(qaMessages[type] || 'Done!');
+}
+
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+
+function applySettings() {
+
+  showToast('Settings saved / Đã lưu cài đặt');
+}
+
+
+
+
+
+
+
+const aimlockData = {
+  v1: { radius:'15px', speed:'Rất nhẹ',  priority:'Ngực',       label:'AimLock v1 — Nhẹ'  },
+  v2: { radius:'25px', speed:'Nhẹ',      priority:'Đầu + Ngực', label:'AimLock v2 — Vừa'  },
+  v3: { radius:'35px', speed:'Medium',   priority:'Đầu + Ngực', label:'AimLock v3 — Mạnh' },
+  v4: { radius:'55px', speed:'Nhanh',    priority:'Đầu (MAX)',  label:'AimLock v4 — MAX'  },
+};
+
+function setAimLock(btn, ver) {
+  document.querySelectorAll('.aimlock-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = aimlockData[ver];
+  document.getElementById('al-radius').textContent   = d.radius;
+  document.getElementById('al-speed').textContent    = d.speed;
+  document.getElementById('al-priority').textContent = d.priority;
+  document.getElementById('aim-mode-label').textContent = d.label;
+  updateAimScore();
+  showToast('🔒 ' + d.label + ' đã chọn');
+}
+
+
+function updateSmooth(val) {
+  document.getElementById('smooth-fill').style.width = val + '%';
+  document.getElementById('smooth-pct').textContent  = val + '%';
+  updateAimScore();
+}
+function setSmooth(btn, val) {
+  document.querySelectorAll('.smooth-pre-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const slider = document.querySelector('.smooth-slider');
+  if (slider) { slider.value = val; updateSmooth(val); }
+  showToast('🪶 Smooth aim: ' + btn.textContent);
+}
+
+
+function toggleAssist(el) {
+  showToast(el.checked ? '🤖 Aim Assist đã bật' : '🤖 Aim Assist đã tắt');
+  updateAimScore();
+}
+function setAssistLevel(btn, lvl) {
+  document.querySelectorAll('.assist-lvl').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('Aim Assist: ' + btn.textContent);
+}
+function setAssistTarget(btn, t) {
+  document.querySelectorAll('.assist-target').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('Target: ' + btn.textContent);
+}
+function setAssistWhen(btn, w) {
+  document.querySelectorAll('.assist-when').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('Kích hoạt: ' + btn.textContent);
+}
+
+
+function toggleHold(el) {
+  document.getElementById('hold-options').style.display = el.checked ? 'block' : 'none';
+  showToast(el.checked ? '🖐️ Aim Hold bật' : '🖐️ Aim Hold tắt');
+}
+function setHoldMode(btn, mode) {
+  document.querySelectorAll('.gyro-mode-btn').forEach(b => {
+    if (b.closest('#hold-options')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  showToast('Hold mode: ' + btn.textContent);
+}
+
+
+const sensPresets = {
+  balanced: { general:100, ads:80, scope2:65, scope4:50, scope8:35, label:'Chế độ: Cân bằng' },
+  sniper:   { general:55,  ads:42, scope2:32, scope4:26, scope8:18, label:'Chế độ: Sniper'   },
+  rush:     { general:155, ads:120,scope2:100,scope4:80, scope8:55, label:'Chế độ: Rush'      },
+  pro:      { general:88,  ads:70, scope2:58, scope4:44, scope8:30, label:'Chế độ: Pro Aim'   },
+};
+
+function applySensPreset(btn, preset) {
+  document.querySelectorAll('.sens-preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = sensPresets[preset];
+  ['general','ads','scope2','scope4','scope8'].forEach(k => {
+    const sl = document.getElementById('sr-' + k);
+    const vl = document.getElementById('sv-' + k);
+    if (sl) sl.value = p[k];
+    if (vl) vl.textContent = p[k];
+  });
+  document.getElementById('aim-mode-label').textContent = p.label;
+  showToast('✅ Preset: ' + btn.querySelector('.sp-name').textContent);
+}
+
+function updateSens(key, val) {
+  const el = document.getElementById('sv-' + key);
+  if (el) el.textContent = val;
+}
+
+
+const headLockData = [
+  { zone:'±10px', speed:'Rất nhẹ', acc:'70%' },
+  { zone:'±18px', speed:'Nhẹ',     acc:'78%' },
+  { zone:'±26px', speed:'Trung',   acc:'85%' },
+  { zone:'±36px', speed:'Nhanh',   acc:'91%' },
+  { zone:'±50px', speed:'Tối đa',  acc:'97%' },
+];
+
+function toggleHeadLock(el) {
+  const ring = document.getElementById('ht-ring');
+  if (el.checked) {
+    ring.style.animation = 'ht-pulse 1s infinite';
+    ring.style.borderColor = '#ff4d6a';
+    showToast('💀 Head Lock đã bật');
+  } else {
+    ring.style.animation = 'none';
+    ring.style.borderColor = '#333';
+    showToast('💀 Head Lock đã tắt');
+  }
+  updateAimScore();
+}
+
+function setHeadLockLevel(btn, lv) {
+  document.querySelectorAll('.hl-lvl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = headLockData[lv - 1];
+  document.getElementById('hl-zone').textContent  = d.zone;
+  document.getElementById('hl-speed').textContent = d.speed;
+  document.getElementById('hl-acc').textContent   = d.acc;
+  showToast('💀 Head Lock Lv' + lv + ' — ' + d.acc);
+  updateAimScore();
+}
+
+
+function toggleGyro(el) {
+  document.getElementById('gyro-options').style.display = el.checked ? 'block' : 'none';
+  showToast(el.checked ? '🔄 Gyroscope bật' : '🔄 Gyroscope tắt');
+}
+function setGyroMode(btn, mode) {
+  const parent = btn.closest('.gyro-mode-btns');
+  parent.querySelectorAll('.gyro-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const lbl = { always:'Luôn bật', ads:'Khi ADS', scope:'Khi scope' };
+  showToast('Gyro: ' + lbl[mode]);
+}
+
+
+let currentLatency = 12;
+function optimizeTouchLatency() {
+  const arc = document.getElementById('tl-gauge-arc');
+  const valEl = document.getElementById('tl-gauge-val');
+  const txt   = document.getElementById('tl-status-text');
+  let lat = currentLatency;
+  showToast('⚡ Đang tối ưu touch latency...');
+  const iv = setInterval(() => {
+    lat = Math.max(3, lat - Math.random() * 3);
+    const offset = 110 - ((lat / 50) * 110);
+    if (arc)   arc.style.strokeDashoffset = offset;
+    if (valEl) valEl.textContent = Math.round(lat) + 'ms';
+    if (lat <= 4) {
+      clearInterval(iv);
+      currentLatency = Math.round(lat);
+      arc.style.stroke = '#00ff88';
+      txt.textContent  = 'SIÊU NHANH — Xuất sắc';
+      showToast('✅ Latency tối ưu: ' + currentLatency + 'ms');
+    }
+  }, 180);
+}
+
+
+const layoutTips = {
+  '2': { t:'💡 Mẹo 2 ngón:', d:'Cả 2 ngón cái điều khiển tất cả · Đơn giản · Phù hợp người mới bắt đầu' },
+  '3': { t:'💡 Mẹo 3 ngón:', d:'Ngón cái trái: di chuyển · Ngón cái phải: nhìn · Ngón trỏ: bắn — Cân bằng tốt' },
+  '4': { t:'💡 Mẹo 4 ngón:', d:'Cái trái: di chuyển · Cái phải: bắn · Trỏ trái: nhảy/crouch · Trỏ phải: scope — Kéo tâm mượt hơn 40%' },
+};
+function selectLayout(btn, f) {
+  document.querySelectorAll('.layout-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = layoutTips[f];
+  const el = document.getElementById('layout-tips');
+  if (el && t) el.innerHTML = `<div class="tip-title">${t.t}</div><div class="tip-text">${t.d}</div>`;
+  showToast('✋ Layout ' + f + ' ngón');
+}
+
+
+function updateAimScore() {
+  const base = 60;
+  const al  = document.querySelector('.aimlock-btn.active');
+  const hlT = document.getElementById('headlock-toggle');
+  const asT = document.getElementById('assist-toggle');
+  const hoT = document.getElementById('hold-toggle');
+  let score = base;
+  if (al) { const v = al.id; score += v==='v4'?18:v==='v3'?12:v==='v2'?7:3; }
+  if (hlT && hlT.checked) score += 10;
+  if (asT && asT.checked) score += 8;
+  if (hoT && hoT.checked) score += 4;
+  score = Math.min(99, score);
+  const el = document.getElementById('aim-score-val');
+  if (el) el.textContent = score;
+}
+
+
+function applyAimSettings() {
+  const overlay = document.getElementById('boost-overlay');
+  const text    = document.getElementById('boost-overlay-text');
+  const pct     = document.getElementById('boost-overlay-pct');
+  overlay.style.display = 'flex';
+  let p = 0;
+  const msgs = ['LOADING AIM CONFIG...','CALIBRATING AIM LOCK...','APPLYING HEAD TRACKING...','TUNING SENSITIVITY...','AIM OPTIMIZED!'];
+  const iv = setInterval(() => {
+    p += rand(10, 20);
+    if (p > 100) p = 100;
+    pct.textContent  = p + '%';
+    text.textContent = msgs[Math.min(Math.floor((p/100)*(msgs.length-1)), msgs.length-1)];
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        const badge = document.getElementById('aim-status-badge');
+        if (badge) { badge.textContent = '● OPTIMIZED'; badge.style.color = '#00ff88'; }
+        showToast('🎯 Tất cả cài đặt AIM đã áp dụng! Chúc rank cao!');
+        updateAimScore();
+      }, 400);
+    }
+  }, 200);
+}
+
+const VIP_PASSWORD = 'appstackdeveloper';
+const VIP_EXPIRES_AT = '2099-12-31';
+const VIP_STATUS_LABEL = 'VĨNH VIỄN';
+
+function showKeyModal() {
+  document.getElementById('key-modal').style.display = 'flex';
+  document.getElementById('key-input').value = '';
+  document.getElementById('key-msg').textContent = '';
+  setTimeout(() => document.getElementById('key-input').focus(), 100);
+}
+
+function hideKeyModal() {
+  const isVip = localStorage.getItem('vip_key') === VIP_PASSWORD && localStorage.getItem('vip_expires')
+    && new Date(localStorage.getItem('vip_expires')) > new Date();
+  if (!isVip) {
+    showToast('⚠️ Vui lòng nhập mật khẩu để tiếp tục!');
+    return;
+  }
+  document.getElementById('key-modal').style.display = 'none';
+}
+
+function activateKey() {
+  const key = document.getElementById('key-input').value.trim();
+  const msgEl = document.getElementById('key-msg');
+  const btn = document.getElementById('activate-btn');
+
+  if (!key) { msgEl.style.color = '#ff4d6a'; msgEl.textContent = '⚠️ Vui lòng nhập mật khẩu!'; return; }
+
+  btn.textContent = 'ĐANG KIỂM TRA...';
+  btn.disabled = true;
+  msgEl.style.color = '#aaa';
+  msgEl.textContent = 'Đang xác thực...';
+
+  if (key !== VIP_PASSWORD) {
+    msgEl.style.color = '#ff4d6a';
+    msgEl.textContent = '❌ Mật khẩu không đúng';
+    btn.textContent = 'KÍCH HOẠT';
+    btn.disabled = false;
+    return;
+  }
+
+  localStorage.setItem('vip_key', VIP_PASSWORD);
+  localStorage.setItem('vip_expires', VIP_EXPIRES_AT);
+  localStorage.removeItem('device_id');
+  msgEl.style.color = '#00ff88';
+  msgEl.textContent = '✅ Mở khóa VIP thành công!';
+  playSound('success');
+
+  btn.textContent = 'KÍCH HOẠT';
+  btn.disabled = false;
+
+  setTimeout(() => {
+    document.getElementById('key-modal').style.display = 'none';
+    unlockVIP(VIP_STATUS_LABEL);
+  }, 500);
+}
+
+function unlockVIP(statusLabel = VIP_STATUS_LABEL) {
+
+  const vipList = document.getElementById('feature-list-vip');
+  if (vipList) {
+    vipList.classList.remove('locked');
+    vipList.querySelectorAll('input[type=checkbox]').forEach(el => {
+      el.disabled = false;
+      el.onchange = function () {
+        onFeatureToggle(this, this.closest('.feat-item').querySelector('.feat-name').textContent);
+      };
+    });
+  }
+
+
+  document.querySelectorAll('.upgrade-mini-btn').forEach(btn => {
+    btn.textContent = '👑 VIP';
+    btn.style.background = 'linear-gradient(135deg,#ffe94d,#ff9800)';
+    btn.style.color = '#000';
+    btn.onclick = null;
+  });
+
+
+  if (!document.getElementById('vip-banner')) {
+    const banner = document.createElement('div');
+    banner.id = 'vip-banner';
+    banner.style.cssText = 'background:linear-gradient(90deg,#00ff8811,#00ff8822);border-bottom:1px solid #00ff8833;color:#00ff88;padding:7px 16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;';
+    banner.innerHTML = `👑 VIP ACTIVE &nbsp;|&nbsp; Trạng thái: ${statusLabel}`;
+    document.getElementById('app').prepend(banner);
+  }
+
+  showToast('👑 VIP kích hoạt thành công! Trạng thái: ' + statusLabel);
+}
+
+function checkSavedKey() {
+  const key = localStorage.getItem('vip_key');
+  const exp = localStorage.getItem('vip_expires');
+
+  if (key === VIP_PASSWORD && exp && new Date(exp) > new Date()) {
+    unlockVIP();
+    return;
+  }
+
+  localStorage.removeItem('vip_key');
+  localStorage.removeItem('vip_expires');
+  localStorage.removeItem('device_id');
+  showKeyModal();
+}
+</script>
+<script src="perf.js"></script>
+</body>
+</html>
+
